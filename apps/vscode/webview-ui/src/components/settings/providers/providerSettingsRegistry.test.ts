@@ -122,6 +122,24 @@ describe("providerSettingsRegistry", () => {
 		})
 	})
 
+	it("builds SayGM settings with its canonical base URL and curated models", () => {
+		expect(
+			getGenericProviderSettings(
+				"saygm",
+				listing({ id: "saygm", name: "SayGM", protocol: "openai-chat", allowsCustomModelIds: false }),
+			),
+		).toEqual({
+			allowsCustomIds: false,
+			baseUrlField: {
+				label: "Base URL",
+				placeholder: "https://api.saygm.com/v1",
+			},
+			providerId: "saygm",
+			providerName: "SayGM",
+			signupUrl: "https://saygm.com",
+		})
+	})
+
 	it("allows future simple SDK providers to use the generic fallback", () => {
 		const futureProvider = listing({
 			allowsCustomModelIds: true,
@@ -176,6 +194,16 @@ describe("providerSettingsRegistry", () => {
 			providerId: "together",
 			providerName: "Together",
 			signupUrl: "https://api.together.ai/settings/api-keys",
+		})
+		expect(getFallbackGenericProviderSettings("saygm")).toEqual({
+			allowsCustomIds: false,
+			baseUrlField: {
+				label: "Base URL",
+				placeholder: "https://api.saygm.com/v1",
+			},
+			providerId: "saygm",
+			providerName: "SayGM",
+			signupUrl: "https://saygm.com",
 		})
 		expect(getFallbackGenericProviderSettings("zai-coding-plan")).toEqual({
 			allowsCustomIds: false,
