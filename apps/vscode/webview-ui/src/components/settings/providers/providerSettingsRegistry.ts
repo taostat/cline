@@ -103,13 +103,6 @@ const GENERIC_PROVIDER_PRESENTATION_OVERRIDES: Record<string, GenericProviderPre
 	chutes: {
 		signupUrl: "https://chutes.ai/app/api",
 	},
-	saygm: {
-		signupUrl: "https://saygm.com",
-		baseUrlField: {
-			label: "Base URL",
-			placeholder: "https://api.saygm.com/v1",
-		},
-	},
 	"zai-coding-plan": {},
 }
 
