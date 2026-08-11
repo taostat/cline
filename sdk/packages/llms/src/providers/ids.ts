@@ -48,7 +48,7 @@ export enum BUILT_IN_PROVIDER {
 	NOUS_RESEARCH = "nousResearch",
 	HUAWEI_CLOUD_MAAS = "huawei-cloud-maas",
 	WANDB = "wandb",
-	GM = "gm",
+	SAYGM = "saygm",
 	XIAOMI = "xiaomi",
 	TENCENT_TOKENHUB = "tencent-tokenhub",
 	KILO = "kilo",

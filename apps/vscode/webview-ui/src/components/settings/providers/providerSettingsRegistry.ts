@@ -103,7 +103,7 @@ const GENERIC_PROVIDER_PRESENTATION_OVERRIDES: Record<string, GenericProviderPre
 	chutes: {
 		signupUrl: "https://chutes.ai/app/api",
 	},
-	gm: {
+	saygm: {
 		signupUrl: "https://saygm.com",
 		baseUrlField: {
 			label: "Base URL",
