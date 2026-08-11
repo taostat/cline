@@ -81,6 +81,13 @@ const GENERIC_PROVIDER_PRESENTATION_OVERRIDES: Record<string, GenericProviderPre
 	sambanova: {
 		signupUrl: "https://docs.sambanova.ai/cloud/docs/get-started/overview",
 	},
+	saygm: {
+		signupUrl: "https://saygm.com",
+		baseUrlField: {
+			label: "Base URL",
+			placeholder: "https://api.saygm.com/v1",
+		},
+	},
 	together: {
 		allowsCustomIds: true,
 		signupUrl: "https://api.together.ai/settings/api-keys",
@@ -159,6 +166,7 @@ const FALLBACK_GENERIC_PROVIDER_NAMES = {
 	mistral: "Mistral",
 	nousResearch: "NousResearch",
 	poolside: "Poolside",
+	saygm: "SayGM",
 	together: "Together",
 	v0: "Vercel v0",
 	wandb: "W&B",
