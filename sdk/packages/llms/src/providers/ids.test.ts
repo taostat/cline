@@ -147,6 +147,27 @@ describe("provider-ids", () => {
 		});
 	});
 
+	it("registers SayGM as an OpenAI-compatible built-in provider", async () => {
+		await expect(getProvider("saygm")).resolves.toMatchObject({
+			id: "saygm",
+			name: "SayGM",
+			baseUrl: "https://api.saygm.com/v1",
+			defaultModelId: "gpt-5.4",
+			client: "openai-compatible",
+		});
+
+		const models = await getModelsForProvider("saygm");
+		expect(models).toHaveProperty("gpt-5.4");
+		expect(models).toHaveProperty("gpt-5.6-sol");
+
+		const registration = BUILTIN_PROVIDER_REGISTRATIONS.find(
+			(item) => item.manifest.id === "saygm",
+		);
+		await expect(registration?.loadProvider?.()).resolves.toMatchObject({
+			createProvider: createOpenAICompatibleProvider,
+		});
+	});
+
 	it("routes Responses API built-ins through the OpenAI provider factory", async () => {
 		const provider = await getProvider("kilo");
 		expect(provider).toMatchObject({

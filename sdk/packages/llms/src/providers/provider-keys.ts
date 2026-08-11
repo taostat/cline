@@ -146,6 +146,11 @@ const PROVIDER_IDS_MAP: ReadonlyArray<{
 		modelsDevKey: "tencent-tokenhub",
 		generatedProviderId: "tencent-tokenhub",
 	},
+	{
+		modelsDevKey: "saygm",
+		generatedProviderId: "saygm",
+		runtimeProviderId: "saygm",
+	},
 	{ modelsDevKey: "v0", generatedProviderId: "v0" },
 ];
 
