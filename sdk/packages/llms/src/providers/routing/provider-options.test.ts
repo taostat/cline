@@ -251,6 +251,27 @@ describe("mergeProviderOptionPatches", () => {
 });
 
 describe("composeAiSdkProviderOptions: alias bucket emission", () => {
+	it("pins SayGM Sol tool calls to reasoning effort none", () => {
+		const result = composeAiSdkProviderOptions(
+			makeRequest({
+				providerId: "saygm",
+				modelId: "gpt-5.6-sol",
+				tools: [
+					{
+						name: "lookup",
+						description: "Lookup a term",
+						inputSchema: { type: "object" },
+					},
+				],
+			}),
+			makeContext({ providerId: "saygm", modelId: "gpt-5.6-sol" }),
+		);
+
+		expect(result.saygm).toEqual(
+			expect.objectContaining({ reasoningEffort: "none" }),
+		);
+	});
+
 	it("emits a concrete provider-id bucket and a distinct camelCase alias bucket", () => {
 		const result = composeAiSdkProviderOptions(
 			makeRequest({

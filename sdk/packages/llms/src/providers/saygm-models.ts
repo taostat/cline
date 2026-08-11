@@ -13,13 +13,10 @@ import type { ModelInfo } from "../catalog/types";
  * - `o3`/`o4-mini` reject a 128k max output (HTTP 400); cap at 100k.
  * - `gpt-5.6-sol` rejects `reasoning_effort` together with tool calls (a SayGM
  *   gateway quirk); its catalog options match upstream OpenAI so the
- *   reasoning UI stays usable, but tool-calling users should pin effort to
- *   "none". Conversely, "none" is rejected by the other chat models.
+ *   reasoning UI stays usable; the provider routing layer pins effort to
+ *   "none" when tools are present. Other chat models must not get that value.
  *
- * Context/output limits mirror SayGM's upstream lab specs (SayGM is an
- * upstream passthrough). Prices are USD per 1M tokens from SayGM's live
- * `/v1/models` response (input / output / cache-read); SayGM publishes no
- * cache-write price for these models.
+ * Context/output limits mirror SayGM's upstream lab specs.
  */
 
 const SAYGM_CONTEXT_WINDOW_5_6 = 1_050_000;
@@ -49,21 +46,12 @@ const SAYGM_O_SERIES_REASONING_OPTIONS: ModelInfo["reasoningOptions"] = [
 ];
 
 const SAYGM_FRONT_LINE_CAPABILITIES = [
-	"images",
-	"files",
 	"tools",
 	"reasoning",
-	"structured_output",
 	"prompt-cache",
 ] as const;
 
-const SAYGM_MINI_CAPABILITIES = [
-	"images",
-	"tools",
-	"reasoning",
-	"structured_output",
-	"prompt-cache",
-] as const;
+const SAYGM_MINI_CAPABILITIES = ["tools", "reasoning", "prompt-cache"] as const;
 
 export function buildSaygmModels(): Record<string, ModelInfo> {
 	return {
@@ -75,7 +63,6 @@ export function buildSaygmModels(): Record<string, ModelInfo> {
 			maxTokens: SAYGM_MAX_OUTPUT,
 			capabilities: [...SAYGM_FRONT_LINE_CAPABILITIES],
 			reasoningOptions: SAYGM_GPT_5_6_REASONING_OPTIONS,
-			pricing: { input: 5, output: 30, cacheRead: 0.5 },
 			family: "gpt-sol",
 		},
 		"gpt-5.6-luna": {
@@ -86,7 +73,6 @@ export function buildSaygmModels(): Record<string, ModelInfo> {
 			maxTokens: SAYGM_MAX_OUTPUT,
 			capabilities: [...SAYGM_FRONT_LINE_CAPABILITIES],
 			reasoningOptions: SAYGM_GPT_5_6_REASONING_OPTIONS,
-			pricing: { input: 0.2, output: 1.2, cacheRead: 0.02 },
 			family: "gpt-luna",
 		},
 		"gpt-5.6-terra": {
@@ -97,7 +83,6 @@ export function buildSaygmModels(): Record<string, ModelInfo> {
 			maxTokens: SAYGM_MAX_OUTPUT,
 			capabilities: [...SAYGM_FRONT_LINE_CAPABILITIES],
 			reasoningOptions: SAYGM_GPT_5_6_REASONING_OPTIONS,
-			pricing: { input: 2, output: 12, cacheRead: 0.2 },
 			family: "gpt-terra",
 		},
 		"gpt-5.5": {
@@ -108,7 +93,6 @@ export function buildSaygmModels(): Record<string, ModelInfo> {
 			maxTokens: SAYGM_MAX_OUTPUT,
 			capabilities: [...SAYGM_FRONT_LINE_CAPABILITIES],
 			reasoningOptions: SAYGM_GPT_5_REASONING_OPTIONS,
-			pricing: { input: 5, output: 30, cacheRead: 0.5 },
 			family: "gpt",
 		},
 		"gpt-5.4": {
@@ -119,7 +103,6 @@ export function buildSaygmModels(): Record<string, ModelInfo> {
 			maxTokens: SAYGM_MAX_OUTPUT,
 			capabilities: [...SAYGM_FRONT_LINE_CAPABILITIES],
 			reasoningOptions: SAYGM_GPT_5_REASONING_OPTIONS,
-			pricing: { input: 2.5, output: 15, cacheRead: 0.25 },
 			family: "gpt",
 		},
 		"gpt-5.4-mini": {
@@ -130,7 +113,6 @@ export function buildSaygmModels(): Record<string, ModelInfo> {
 			maxTokens: SAYGM_MAX_OUTPUT,
 			capabilities: [...SAYGM_MINI_CAPABILITIES],
 			reasoningOptions: SAYGM_GPT_5_REASONING_OPTIONS,
-			pricing: { input: 0.75, output: 4.5, cacheRead: 0.075 },
 			family: "gpt-mini",
 		},
 		"gpt-5.4-nano": {
@@ -141,7 +123,6 @@ export function buildSaygmModels(): Record<string, ModelInfo> {
 			maxTokens: SAYGM_MAX_OUTPUT,
 			capabilities: [...SAYGM_MINI_CAPABILITIES],
 			reasoningOptions: SAYGM_GPT_5_REASONING_OPTIONS,
-			pricing: { input: 0.2, output: 1.25, cacheRead: 0.02 },
 			family: "gpt-nano",
 		},
 		o3: {
@@ -152,7 +133,6 @@ export function buildSaygmModels(): Record<string, ModelInfo> {
 			maxTokens: SAYGM_O_SERIES_MAX_OUTPUT,
 			capabilities: [...SAYGM_FRONT_LINE_CAPABILITIES],
 			reasoningOptions: SAYGM_O_SERIES_REASONING_OPTIONS,
-			pricing: { input: 2, output: 8, cacheRead: 0.5 },
 			family: "o",
 		},
 		"o4-mini": {
@@ -163,7 +143,6 @@ export function buildSaygmModels(): Record<string, ModelInfo> {
 			maxTokens: SAYGM_O_SERIES_MAX_OUTPUT,
 			capabilities: [...SAYGM_FRONT_LINE_CAPABILITIES],
 			reasoningOptions: SAYGM_O_SERIES_REASONING_OPTIONS,
-			pricing: { input: 1.1, output: 4.4, cacheRead: 0.275 },
 			family: "o-mini",
 		},
 	};

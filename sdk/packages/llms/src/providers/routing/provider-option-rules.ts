@@ -197,6 +197,23 @@ const genericProviderFanoutRule: ProviderOptionRule = {
 				}),
 };
 
+const sayGmSolToolCallRule: ProviderOptionRule = {
+	id: "provider.saygm.sol-tools",
+	phase: "model-overlay",
+	description:
+		"SayGM gpt-5.6-sol requires reasoning effort none for Chat Completions tool calls.",
+	applies: (input) =>
+		input.request.providerId === "saygm" &&
+		input.request.modelId === "gpt-5.6-sol" &&
+		Boolean(input.request.tools?.length),
+	build: (input) =>
+		buildProviderAndAliasPatch({
+			providerId: input.request.providerId,
+			providerOptionsKey: input.providerOptionsKey,
+			bucketOptions: { reasoningEffort: "none" },
+		}),
+};
+
 const clineGatewayReasoningRule: ProviderOptionRule = {
 	id: "provider.cline.reasoning",
 	phase: "provider-reasoning",
@@ -514,6 +531,7 @@ export const PROVIDER_OPTION_RULES: ReadonlyArray<ProviderOptionRule> = [
 	openAiAdapterRule,
 	openAiCodexRule,
 	genericProviderFanoutRule,
+	sayGmSolToolCallRule,
 	clineGatewayReasoningRule,
 	openRouterReasoningRule,
 	clineMiniMaxM3GatewayReasoningRule,

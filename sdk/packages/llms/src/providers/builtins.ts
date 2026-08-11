@@ -35,7 +35,6 @@ import {
 	isClineOrgIndividualInferenceSubscriptionMessage,
 } from "./errors";
 import { normalizeProviderId } from "./ids";
-import { buildSaygmModels } from "./saygm-models";
 import { filterOpenAICodexModels } from "./openai-codex-models";
 import { GENERATED_PROVIDER_SPECS } from "./providers.generated";
 import {
@@ -46,6 +45,7 @@ import {
 import { BEDROCK_ROUTING_METADATA } from "./routing/bedrock-cache-point";
 import { GLM_THINKING_ROUTING_METADATA } from "./routing/glm-thinking";
 import { MINIMAX_THINKING_ROUTING_METADATA } from "./routing/minimax-thinking";
+import { buildSaygmModels } from "./saygm-models";
 
 export const DEFAULT_INTERNAL_OCA_BASE_URL =
 	"https://code-internal.aiservice.us-chicago-1.oci.oraclecloud.com/20250206/app/litellm";
@@ -737,7 +737,7 @@ const OPENAI_COMPATIBLE_SPEC_OVERRIDES: BuiltinSpecOverride[] = [
 			"SayGM (saygm.com): frontier OpenAI models served from Bittensor miners",
 		family: "openai-compatible",
 		capabilities: ["tools", "reasoning", "prompt-cache"],
-		defaultModelId: "gpt-5.6-sol",
+		defaultModelId: "gpt-5.4",
 		apiKeyEnv: ["SAYGM_API_KEY"],
 		modelsFactory: buildSaygmModels,
 		docsUrl: "https://saygm.com",
@@ -1206,8 +1206,9 @@ export function resolveProviderApiLineBaseUrl(
 	if (!isProviderApiLine(apiLine)) {
 		return undefined;
 	}
-	return API_LINE_BASE_URLS_BY_PROVIDER_ID.get(normalizeProviderId(providerId))
-		?.[apiLine];
+	return API_LINE_BASE_URLS_BY_PROVIDER_ID.get(
+		normalizeProviderId(providerId),
+	)?.[apiLine];
 }
 
 function getModels(spec: BuiltinSpec): Record<string, ModelInfo> {
