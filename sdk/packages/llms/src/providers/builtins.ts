@@ -34,8 +34,8 @@ import {
 	isClineNotSubscribedMessage,
 	isClineOrgIndividualInferenceSubscriptionMessage,
 } from "./errors";
-import { buildGmModels } from "./gm-models";
 import { normalizeProviderId } from "./ids";
+import { buildSaygmModels } from "./saygm-models";
 import { filterOpenAICodexModels } from "./openai-codex-models";
 import { GENERATED_PROVIDER_SPECS } from "./providers.generated";
 import {
@@ -731,15 +731,15 @@ const OPENAI_COMPATIBLE_SPEC_OVERRIDES: BuiltinSpecOverride[] = [
 		defaults: { baseUrl: "https://api.groq.com/openai/v1" },
 	},
 	{
-		id: "gm",
-		name: "gm",
+		id: "saygm",
+		name: "SayGM",
 		description:
-			"gm (saygm.com): frontier OpenAI models served from Bittensor miners",
+			"SayGM (saygm.com): frontier OpenAI models served from Bittensor miners",
 		family: "openai-compatible",
 		capabilities: ["tools", "reasoning", "prompt-cache"],
 		defaultModelId: "gpt-5.6-sol",
-		apiKeyEnv: ["GM_API_KEY"],
-		modelsFactory: buildGmModels,
+		apiKeyEnv: ["SAYGM_API_KEY"],
+		modelsFactory: buildSaygmModels,
 		docsUrl: "https://saygm.com",
 		defaults: { baseUrl: "https://api.saygm.com/v1" },
 	},
