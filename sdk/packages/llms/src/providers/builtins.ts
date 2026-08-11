@@ -34,6 +34,7 @@ import {
 	isClineNotSubscribedMessage,
 	isClineOrgIndividualInferenceSubscriptionMessage,
 } from "./errors";
+import { buildGmModels } from "./gm-models";
 import { normalizeProviderId } from "./ids";
 import { filterOpenAICodexModels } from "./openai-codex-models";
 import { GENERATED_PROVIDER_SPECS } from "./providers.generated";
@@ -728,6 +729,19 @@ const OPENAI_COMPATIBLE_SPEC_OVERRIDES: BuiltinSpecOverride[] = [
 		defaultModelId: "moonshotai/kimi-k2-instruct-0905",
 		apiKeyEnv: ["GROQ_API_KEY"],
 		defaults: { baseUrl: "https://api.groq.com/openai/v1" },
+	},
+	{
+		id: "gm",
+		name: "gm",
+		description:
+			"gm (saygm.com): frontier OpenAI models served from Bittensor miners",
+		family: "openai-compatible",
+		capabilities: ["tools", "reasoning", "prompt-cache"],
+		defaultModelId: "gpt-5.6-sol",
+		apiKeyEnv: ["GM_API_KEY"],
+		modelsFactory: buildGmModels,
+		docsUrl: "https://saygm.com",
+		defaults: { baseUrl: "https://api.saygm.com/v1" },
 	},
 	{
 		id: "cerebras",
