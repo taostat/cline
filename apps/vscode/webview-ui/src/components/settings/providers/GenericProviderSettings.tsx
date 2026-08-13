@@ -3,6 +3,7 @@ import { type ProviderId } from "@/context/ExtensionStateContext"
 import { useProviderConfig } from "@/hooks/useProviderConfig"
 import { useProviderModelSelection } from "@/hooks/useProviderModelSelection"
 import { useProviderModels } from "@/hooks/useProviderModels"
+import { useProviderUsageCostDisplay } from "@/hooks/useProviderUsageCostDisplay"
 import { ApiKeyField } from "../common/ApiKeyField"
 import { BaseUrlField } from "../common/BaseUrlField"
 import { ModelInfoView } from "../common/ModelInfoView"
@@ -43,6 +44,7 @@ export const GenericProviderSettings = ({
 	currentMode,
 }: GenericProviderSettingsProps) => {
 	const { models, defaultModelId, isLoading, isStale, error } = useProviderModels(providerId)
+	const hideUsageCost = useProviderUsageCostDisplay(providerId) === "hide"
 	const { config, write, commitSelection } = useProviderConfig(providerId)
 	const { selectedModel, commitModelSelection } = useProviderModelSelection(providerId, currentMode, {
 		models,
@@ -121,6 +123,7 @@ export const GenericProviderSettings = ({
 					)}
 
 					<ModelInfoView
+						hideUsageCost={hideUsageCost}
 						isPopup={isPopup}
 						modelInfo={selectedModel.modelInfo}
 						selectedModelId={selectedModel.modelId}
