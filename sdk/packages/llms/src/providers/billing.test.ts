@@ -24,6 +24,11 @@ describe("provider usage cost display", () => {
 		expect(shouldShowProviderUsageCost("anthropic")).toBe(true);
 	});
 
+	it("hides usage cost when dynamic SayGM prices are unavailable locally", () => {
+		expect(resolveProviderUsageCostDisplay("saygm")).toBe("hide");
+		expect(shouldShowProviderUsageCost("saygm")).toBe(false);
+	});
+
 	it("stores the display policy on provider metadata", () => {
 		expect(
 			getProviderCollectionSync("openai-codex")?.provider.metadata,

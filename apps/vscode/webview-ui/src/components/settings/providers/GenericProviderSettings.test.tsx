@@ -5,6 +5,7 @@ import type { ChangeEventHandler, ReactNode } from "react"
 import { describe, expect, it, vi } from "vitest"
 import { useProviderConfig } from "@/hooks/useProviderConfig"
 import { useProviderModels } from "@/hooks/useProviderModels"
+import { useProviderUsageCostDisplay } from "@/hooks/useProviderUsageCostDisplay"
 import { GenericProviderSettings } from "./GenericProviderSettings"
 
 const providerConfig = (config: Partial<ProviderConfigResponse>): ProviderConfigResponse => config as ProviderConfigResponse
@@ -15,6 +16,10 @@ vi.mock("@/hooks/useProviderModels", () => ({
 
 vi.mock("@/hooks/useProviderConfig", () => ({
 	useProviderConfig: vi.fn(),
+}))
+
+vi.mock("@/hooks/useProviderUsageCostDisplay", () => ({
+	useProviderUsageCostDisplay: vi.fn(() => "show"),
 }))
 
 // The reasoning effort selector reads the extension state for the current
@@ -53,6 +58,46 @@ vi.mock("@vscode/webview-ui-toolkit/react", async (importOriginal) => {
 })
 
 describe("GenericProviderSettings", () => {
+	it("hides misleading zero prices when the provider marks usage cost unavailable", () => {
+		vi.mocked(useProviderUsageCostDisplay).mockReturnValueOnce("hide")
+		vi.mocked(useProviderModels).mockReturnValue({
+			models: {
+				"gpt-5.4": {
+					name: "GPT-5.4",
+					supportsPromptCache: true,
+					contextWindow: 1_000_000,
+					inputPrice: 0,
+					outputPrice: 0,
+				},
+			},
+			defaultModelId: "gpt-5.4",
+			isLoading: false,
+			isStale: false,
+			error: undefined,
+			refresh: vi.fn(),
+			fingerprint: "fingerprint",
+		})
+		vi.mocked(useProviderConfig).mockReturnValue({
+			config: undefined,
+			write: vi.fn(async () => undefined),
+			commitSelection: vi.fn(),
+		})
+
+		render(
+			<GenericProviderSettings
+				allowsCustomIds={false}
+				currentMode="act"
+				providerId="saygm"
+				providerName="SayGM"
+				showModelOptions={true}
+			/>,
+		)
+
+		expect(screen.getByText("Context:")).toBeInTheDocument()
+		expect(screen.queryByText("Input:")).not.toBeInTheDocument()
+		expect(screen.queryByText("Output:")).not.toBeInTheDocument()
+	})
+
 	it("renders catalog-backed provider settings and commits full model selections", async () => {
 		const commitSelection = vi.fn(async () => undefined)
 		const write = vi.fn(async () => undefined)
